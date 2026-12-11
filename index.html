@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Interventions</title>
+<meta name="claude:search" content="An interactive online version of the Creative Interventions card deck, made to help creatives get unstuck inside an existing project. You draw a card from a pile, flip it to read its intervention, and the table floods with the card's category colour; you can time an attempt, keep notes, and browse all twenty cards. Dark card-table look with expressive condensed type and seven bright category colours, similar to Oblique Strategies.">
+<meta name="description" content="A deck for when you're stuck. Draw a card, flip it, try what it says.">
+<meta name="theme-color" content="#1c1c1b">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#stage">Skip to the deck</a>
+
+<header class="top">
+  <a class="logo" href="#table" aria-label="Creative Interventions, back to the table">
+    <span class="logo-dots" aria-hidden="true"></span>
+    <span class="logo-text">Creative Interventions</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#categories">Categories</a>
+    <a href="#deck">All cards</a>
+  </nav>
+</header>
+
+<main>
+  <section class="table" id="table" data-ink="light">
+    <div class="flood" id="flood" aria-hidden="true"></div>
+    <div class="burst" id="burst" aria-hidden="true"></div>
+
+    <h1 class="mark" id="mark" aria-label="Creative Interventions">
+      <span class="w1" aria-hidden="true">Creative</span>
+      <span class="w2" aria-hidden="true">Interventions</span>
+    </h1>
+
+    <div class="stage" id="stage">
+      <div class="pile" id="pile" aria-hidden="true"></div>
+
+      <div class="slot" id="slot">
+        <div class="tilt" id="tilt">
+          <button class="card" id="card" type="button" aria-label="Draw a card">
+            <span class="inner" id="inner">
+              <span class="face fa" id="fa"></span>
+              <span class="face fb" id="fb"></span>
+            </span>
+            <span class="glare" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="trio" id="trio" hidden></div>
+      </div>
+
+      <div class="panel" id="panel" aria-live="polite"></div>
+    </div>
+
+    <div class="log" id="log" aria-label="Cards drawn this session"></div>
+  </section>
+
+  <section class="howto band" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How to use the deck</h2>
+      <p class="intro">Whenever you feel stuck inside an existing project, draw a card and flip it to reveal its intervention. Interpret the prompt in relation to your work and put it into practice. You don't have to keep the changes. The point is to experiment, challenge your first decisions and find directions you wouldn't have considered.</p>
+      <ol class="steps">
+        <li><span class="step-ico" data-ico="draw"></span><h3>Draw</h3><p>Pick a random card from the pile.</p></li>
+        <li><span class="step-ico" data-ico="reveal"></span><h3>Reveal</h3><p>Flip it to read the intervention.</p></li>
+        <li><span class="step-ico" data-ico="apply"></span><h3>Apply</h3><p>Experiment with your work for a set time.</p></li>
+        <li><span class="step-ico" data-ico="explore"></span><h3>Explore</h3><p>Keep what opened up. Let go of the rest.</p></li>
+      </ol>
+      <div class="examples">
+        <h3>The deck works across disciplines</h3>
+        <div class="ex-row">
+          <article><button class="ex-card" data-open="detachment" type="button" aria-label="Open the Detachment card"></button><div><h4>Music production</h4><p>A musician removes the synth melody they built the track around, keeps going without it, and finds a new arrangement.</p></div></article>
+          <article><button class="ex-card" data-open="quickndirty" type="button" aria-label="Open the Quick and Dirty card"></button><div><h4>Graphic design</h4><p>A designer rebuilds a layout in five minutes. The rush forces shortcuts that reveal unexpected arrangements.</p></div></article>
+          <article><button class="ex-card" data-open="dearsomeone" type="button" aria-label="Open the Dear Someone card"></button><div><h4>Filmmaking</h4><p>A filmmaker edits a sequence as a personal message to one person, and the pacing, imagery and sound change with it.</p></div></article>
+        </div>
+        <p class="note">These are hypothetical examples from the project documentation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cats" id="categories" aria-labelledby="cats-h">
+    <div class="wrap cats-head">
+      <h2 id="cats-h">Seven ways to intervene</h2>
+      <p>Every card belongs to a category with its own colour and pictogram, so you can tell them apart even without relying on colour.</p>
+    </div>
+    <div class="bands" id="bands"></div>
+  </section>
+
+  <section class="deck band" id="deck" aria-labelledby="deck-h">
+    <div class="wrap">
+      <div class="deck-head">
+        <h2 id="deck-h">All twenty cards</h2>
+        <p>Hover or focus a card to see its back. Open one to read it in full or put it on the table.</p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter cards by category"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-mark">Creative Interventions</p>
+    <p>A card deck by Jeremy Duverseau for Visual Form &amp; Communication (CART 214). Designed in Figma from a bottom-up brainstorm and play-tested in class.</p>
+    <p class="keys">Keyboard: <kbd>D</kbd> draw, <kbd>F</kbd> flip, <kbd>Esc</kbd> close.</p>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-labelledby="lb-title">
+  <div class="lb-in" id="lb-in"></div>
+</dialog>
+
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
